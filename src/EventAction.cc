@@ -176,25 +176,27 @@ void EventAction::EndOfEventAction(const G4Event* event)
   analysisManager->FillNtupleDColumn(0, 22, fElectronEdepSeg[5]);
 
     // ===== Beta =====
-  analysisManager->FillNtupleDColumn(0, 23, fEnterBeta[0]);
-  analysisManager->FillNtupleDColumn(0, 24, fEnterBeta[1]);
-  analysisManager->FillNtupleDColumn(0, 25, fEnterBeta[2]);
-  analysisManager->FillNtupleDColumn(0, 26, fEnterBeta[3]);
-  analysisManager->FillNtupleDColumn(0, 27, fEnterBeta[4]);
-  analysisManager->FillNtupleDColumn(0, 28, fEnterBeta[5]);
+  // analysisManager->FillNtupleDColumn(0, 23, fEnterBeta[0]);
+  // analysisManager->FillNtupleDColumn(0, 24, fEnterBeta[1]);
+  // analysisManager->FillNtupleDColumn(0, 25, fEnterBeta[2]);
+  // analysisManager->FillNtupleDColumn(0, 26, fEnterBeta[3]);
+  // analysisManager->FillNtupleDColumn(0, 27, fEnterBeta[4]);
+  // analysisManager->FillNtupleDColumn(0, 28, fEnterBeta[5]);
   // 记录位置
-analysisManager->FillNtupleDColumn(0, 29, fEnterXSeg[0]);
-analysisManager->FillNtupleDColumn(0, 30, fEnterXSeg[1]);
-analysisManager->FillNtupleDColumn(0, 31, fEnterXSeg[2]);
-analysisManager->FillNtupleDColumn(0, 32, fEnterXSeg[3]);
-analysisManager->FillNtupleDColumn(0, 33, fEnterXSeg[4]);
-analysisManager->FillNtupleDColumn(0, 34, fEnterXSeg[5]);
-analysisManager->FillNtupleDColumn(0, 35, fEnterYSeg[0]);
-analysisManager->FillNtupleDColumn(0, 36, fEnterYSeg[1]);
-analysisManager->FillNtupleDColumn(0, 37, fEnterYSeg[2]);
-analysisManager->FillNtupleDColumn(0, 38, fEnterYSeg[3]);
-analysisManager->FillNtupleDColumn(0, 39, fEnterYSeg[4]);
-analysisManager->FillNtupleDColumn(0, 40, fEnterYSeg[5]);
+// analysisManager->FillNtupleDColumn(0, 29, fEnterXSeg[0]);
+// analysisManager->FillNtupleDColumn(0, 30, fEnterXSeg[1]);
+// analysisManager->FillNtupleDColumn(0, 31, fEnterXSeg[2]);
+// analysisManager->FillNtupleDColumn(0, 32, fEnterXSeg[3]);
+// analysisManager->FillNtupleDColumn(0, 33, fEnterXSeg[4]);
+// analysisManager->FillNtupleDColumn(0, 34, fEnterXSeg[5]);
+// analysisManager->FillNtupleDColumn(0, 35, fEnterYSeg[0]);
+// analysisManager->FillNtupleDColumn(0, 36, fEnterYSeg[1]);
+// analysisManager->FillNtupleDColumn(0, 37, fEnterYSeg[2]);
+// analysisManager->FillNtupleDColumn(0, 38, fEnterYSeg[3]);
+// analysisManager->FillNtupleDColumn(0, 39, fEnterYSeg[4]);
+// analysisManager->FillNtupleDColumn(0, 40, fEnterYSeg[5]);
+
+analysisManager->FillNtupleDColumn(0, 23, InitialEnergy);
 
   analysisManager->AddNtupleRow();
 }

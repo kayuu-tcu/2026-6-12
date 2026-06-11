@@ -52,6 +52,7 @@ public:
   G4double GetExitEnergy()  const { return ExitEnergy; }
   G4int GetParticleZ() const { return Z; }
   G4int GetParticleA() const { return A; }
+  G4double GetInitialEnergy() const { return InitialEnergy; }
 
   // 分段访问（如果以后要用）
   G4double GetEdep(G4int i) const { return fEdepSeg[i]; }
@@ -68,6 +69,7 @@ private:
   G4int A = 0;
   G4double EnterEnergy = 0.;
   G4double ExitEnergy  = 0.;
+  G4double InitialEnergy = 0.;
 G4bool particleInfoSet = false; 
   // ===== 分段信息 =====
   G4int fTotalSegments = 6;

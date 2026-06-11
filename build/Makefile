@@ -339,6 +339,33 @@ src/G4MyIonFluctuations.cc.s:
 	$(MAKE) -f CMakeFiles/exampleB2a.dir/build.make CMakeFiles/exampleB2a.dir/src/G4MyIonFluctuations.cc.s
 .PHONY : src/G4MyIonFluctuations.cc.s
 
+src/G4MyUniversalFluctuation.o: src/G4MyUniversalFluctuation.cc.o
+
+.PHONY : src/G4MyUniversalFluctuation.o
+
+# target to build an object file
+src/G4MyUniversalFluctuation.cc.o:
+	$(MAKE) -f CMakeFiles/exampleB2a.dir/build.make CMakeFiles/exampleB2a.dir/src/G4MyUniversalFluctuation.cc.o
+.PHONY : src/G4MyUniversalFluctuation.cc.o
+
+src/G4MyUniversalFluctuation.i: src/G4MyUniversalFluctuation.cc.i
+
+.PHONY : src/G4MyUniversalFluctuation.i
+
+# target to preprocess a source file
+src/G4MyUniversalFluctuation.cc.i:
+	$(MAKE) -f CMakeFiles/exampleB2a.dir/build.make CMakeFiles/exampleB2a.dir/src/G4MyUniversalFluctuation.cc.i
+.PHONY : src/G4MyUniversalFluctuation.cc.i
+
+src/G4MyUniversalFluctuation.s: src/G4MyUniversalFluctuation.cc.s
+
+.PHONY : src/G4MyUniversalFluctuation.s
+
+# target to generate assembly for a file
+src/G4MyUniversalFluctuation.cc.s:
+	$(MAKE) -f CMakeFiles/exampleB2a.dir/build.make CMakeFiles/exampleB2a.dir/src/G4MyUniversalFluctuation.cc.s
+.PHONY : src/G4MyUniversalFluctuation.cc.s
+
 src/G4MyionIonisation.o: src/G4MyionIonisation.cc.o
 
 .PHONY : src/G4MyionIonisation.o
@@ -534,6 +561,9 @@ help:
 	@echo "... src/G4MyIonFluctuations.o"
 	@echo "... src/G4MyIonFluctuations.i"
 	@echo "... src/G4MyIonFluctuations.s"
+	@echo "... src/G4MyUniversalFluctuation.o"
+	@echo "... src/G4MyUniversalFluctuation.i"
+	@echo "... src/G4MyUniversalFluctuation.s"
 	@echo "... src/G4MyionIonisation.o"
 	@echo "... src/G4MyionIonisation.i"
 	@echo "... src/G4MyionIonisation.s"

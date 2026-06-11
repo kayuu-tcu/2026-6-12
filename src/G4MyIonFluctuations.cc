@@ -55,7 +55,7 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 #include "G4MyIonFluctuations.hh"
-#include "G4UniversalFluctuation.hh"
+#include "G4MyUniversalFluctuation.hh"
 #include "G4PhysicalConstants.hh"
 #include "G4SystemOfUnits.hh"
 #include "Randomize.hh"
@@ -77,7 +77,7 @@ G4MyIonFluctuations::G4MyIonFluctuations(const G4String& nam)
     theBohrBeta2(50.0*keV/CLHEP::proton_mass_c2),
     minLoss(0.001*CLHEP::eV)
 {
-  uniFluct = new G4UniversalFluctuation();
+  uniFluct = new G4MyUniversalFluctuation();
   g4calc = G4Pow::GetInstance();
 }
 
@@ -117,7 +117,7 @@ G4MyIonFluctuations::SampleFluctuations(const G4MaterialCutsCouple* couple,
   if(dp->GetKineticEnergy() > parameter*charge*particleMass) {
     return uniFluct->SampleFluctuations(couple,dp,tcut,tmax,length,meanLoss);
   }
-
+// G4cout << "Ion fluc" << endl;
   const G4Material* material = couple->GetMaterial();
   G4double siga = Dispersion(material,dp,tcut,tmax,length);
   G4double loss = meanLoss;

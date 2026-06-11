@@ -99,6 +99,7 @@ G4bool TrackerSD::ProcessHits(G4Step* step, G4TouchableHistory*)
   fEventEdep += edep;
 
   G4int trackID = step->GetTrack()->GetTrackID();
+  G4int stepNumber = step->GetTrack()->GetCurrentStepNumber();
   G4VPhysicalVolume* volume = step->GetPreStepPoint()->GetTouchable()->GetVolume();
 G4String volumeName = volume->GetName();
 
@@ -110,13 +111,15 @@ G4String volumeName = volume->GetName();
   } else if (trackID == 1) {
     fEventIonEdep += edep;
   }
+if (trackID == 1 && stepNumber == 1) {
+fEventInitialEnergy = step->GetTrack()->GetVertexKineticEnergy();
+  }
 
   // 记录入射能量（仅在第一个分段，且是第一步）
   if (trackID == 1 &&fSegmentID == 0 && fFirstStepInEvent) {
     G4StepPoint* preStepPoint = step->GetPreStepPoint();
     fEventEnterEnergy = preStepPoint->GetKineticEnergy();
-    fEventInitialEnergy = step->GetTrack()->GetVertexKineticEnergy();
-
+    
     // 记录入射粒子信息
     fEventParticleName = particleName;
     fEventParticleZ = particle->GetAtomicNumber();
@@ -153,34 +156,34 @@ if (nPrimary == 1) {
     }
 //record initial energy for electrons generated inside any segment
 
-    if (insideAnySegment) {
-        auto analysisManager = G4AnalysisManager::Instance();
-        G4double eInit = step->GetPreStepPoint()->GetKineticEnergy();
-        analysisManager->FillNtupleDColumn(1, 0, eInit);
-        analysisManager->AddNtupleRow(1);
-    }
+    // if (insideAnySegment) {
+    //     auto analysisManager = G4AnalysisManager::Instance();
+    //     G4double eInit = step->GetPreStepPoint()->GetKineticEnergy();
+    //     analysisManager->FillNtupleDColumn(1, 0, eInit);
+    //     analysisManager->AddNtupleRow(1);
+    // }
     }
 }
 // record beta at the entry point for the primary ion (trackID == 1) when it crosses the geometry boundary
-if (trackID == 1) {
-    G4StepPoint* postStepPoint = step->GetPostStepPoint();
-    if (postStepPoint->GetStepStatus() == fGeomBoundary) {
-       //beta
-        G4int segID = step->GetPreStepPoint()->GetTouchable()->GetCopyNumber();
-        G4double beta = step->GetPreStepPoint()->GetBeta();
-               //position
-G4ThreeVector position = step->GetPreStepPoint()->GetPosition();
-        G4double x = position.x();
-        G4double y = position.y();    
-        if (fEnterBetaSeg[segID] == 0.) {
-            fEnterBetaSeg[segID] = beta;
-            fEnterXSeg[segID] = x;      
-            fEnterYSeg[segID] = y;
-        }
-       G4double stepLength = step->GetStepLength();
-       G4double currentCharge = step->GetTrack()->GetDynamicParticle()->GetCharge();
-       G4double currentMass = step->GetTrack()->GetDynamicParticle()->GetMass();
-       auto particle = step->GetTrack()->GetParticleDefinition();
+// if (trackID == 1) {
+//     G4StepPoint* postStepPoint = step->GetPostStepPoint();
+//     if (postStepPoint->GetStepStatus() == fGeomBoundary) {
+//        //beta
+//         G4int segID = step->GetPreStepPoint()->GetTouchable()->GetCopyNumber();
+//         G4double beta = step->GetPreStepPoint()->GetBeta();
+//                //position
+// G4ThreeVector position = step->GetPreStepPoint()->GetPosition();
+//         G4double x = position.x();
+//         G4double y = position.y();    
+//         if (fEnterBetaSeg[segID] == 0.) {
+//             fEnterBetaSeg[segID] = beta;
+//             fEnterXSeg[segID] = x;      
+//             fEnterYSeg[segID] = y;
+//         }
+//        G4double stepLength = step->GetStepLength();
+//        G4double currentCharge = step->GetTrack()->GetDynamicParticle()->GetCharge();
+//        G4double currentMass = step->GetTrack()->GetDynamicParticle()->GetMass();
+//        auto particle = step->GetTrack()->GetParticleDefinition();
 
       //  G4cout << "eventID: " << event->GetEventID()
       //         << " Volume = " << volumeName
@@ -191,10 +194,8 @@ G4ThreeVector position = step->GetPreStepPoint()->GetPosition();
       //          << ", step length: " << stepLength/CLHEP::mm << " mm"
       //         << ", kinetic energy: " << step->GetPreStepPoint()->GetKineticEnergy()/CLHEP::MeV << " MeV"
       //         << ", particle: " << particle->GetParticleName() << G4endl;
-
-
-    }
-}
+    // }
+// }
 
 // if(trackID == 1) {
 //        if (currentCharge != 25) {

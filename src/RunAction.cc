@@ -86,31 +86,32 @@ void RunAction::BeginOfRunAction(const G4Run*)
   analysisManager->CreateNtupleDColumn("ElecEdep4");
   analysisManager->CreateNtupleDColumn("ElecEdep5");
 
-  analysisManager->CreateNtupleDColumn("EnterBeta0");
-  analysisManager->CreateNtupleDColumn("EnterBeta1");
-  analysisManager->CreateNtupleDColumn("EnterBeta2");
-  analysisManager->CreateNtupleDColumn("EnterBeta3");
-  analysisManager->CreateNtupleDColumn("EnterBeta4");
-  analysisManager->CreateNtupleDColumn("EnterBeta5");
+  // analysisManager->CreateNtupleDColumn("EnterBeta0");
+  // analysisManager->CreateNtupleDColumn("EnterBeta1");
+  // analysisManager->CreateNtupleDColumn("EnterBeta2");
+  // analysisManager->CreateNtupleDColumn("EnterBeta3");
+  // analysisManager->CreateNtupleDColumn("EnterBeta4");
+  // analysisManager->CreateNtupleDColumn("EnterBeta5");
 
-  analysisManager->CreateNtupleDColumn("EnterX0");
-  analysisManager->CreateNtupleDColumn("EnterX1");
-  analysisManager->CreateNtupleDColumn("EnterX2");
-  analysisManager->CreateNtupleDColumn("EnterX3");  
-  analysisManager->CreateNtupleDColumn("EnterX4");
-  analysisManager->CreateNtupleDColumn("EnterX5");
+  // analysisManager->CreateNtupleDColumn("EnterX0");
+  // analysisManager->CreateNtupleDColumn("EnterX1");
+  // analysisManager->CreateNtupleDColumn("EnterX2");
+  // analysisManager->CreateNtupleDColumn("EnterX3");  
+  // analysisManager->CreateNtupleDColumn("EnterX4");
+  // analysisManager->CreateNtupleDColumn("EnterX5");
 
-  analysisManager->CreateNtupleDColumn("EnterY0");
-  analysisManager->CreateNtupleDColumn("EnterY1");
-  analysisManager->CreateNtupleDColumn("EnterY2");
-  analysisManager->CreateNtupleDColumn("EnterY3");
-  analysisManager->CreateNtupleDColumn("EnterY4");
-  analysisManager->CreateNtupleDColumn("EnterY5");
+  // analysisManager->CreateNtupleDColumn("EnterY0");
+  // analysisManager->CreateNtupleDColumn("EnterY1");
+  // analysisManager->CreateNtupleDColumn("EnterY2");
+  // analysisManager->CreateNtupleDColumn("EnterY3");
+  // analysisManager->CreateNtupleDColumn("EnterY4");
+  // analysisManager->CreateNtupleDColumn("EnterY5");
+  analysisManager->CreateNtupleDColumn("InitialEnergy");
 
   analysisManager->FinishNtuple(ntupleId);
-   G4int electronNtupleId = analysisManager->CreateNtuple("electron", "Electron initial kinetic energy");
-      analysisManager->CreateNtupleDColumn("eInit");
-  analysisManager->FinishNtuple(electronNtupleId);
+  //  G4int electronNtupleId = analysisManager->CreateNtuple("electron", "Electron initial kinetic energy");
+  //     analysisManager->CreateNtupleDColumn("eInit");
+  // analysisManager->FinishNtuple(electronNtupleId);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

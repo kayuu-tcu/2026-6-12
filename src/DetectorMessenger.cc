@@ -69,6 +69,7 @@ DetectorMessenger::~DetectorMessenger()
   delete fCylMaterial;
   delete fDirectory;
   delete fDetDirectory;
+
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -82,7 +83,6 @@ void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
   if (command == fCylMaterial) {
      fDetectorConstruction->SetCylinderMaterial(newValue);
   }
-
 
 }
 

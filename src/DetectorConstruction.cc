@@ -60,13 +60,43 @@ G4ThreadLocal G4GlobalMagFieldMessenger* DetectorConstruction::fMagFieldMessenge
 DetectorConstruction::DetectorConstruction()
 {
   fMessenger = new DetectorMessenger(this);
+
+  fDetectorName = "F11";
+
 // parameter values of the detector
+if(fDetectorName == "F3"){
   fICsizeX = 260 * mm;
   fICsizeY = 180 * mm;
   fICsizeZ = 670 * mm;
   fCylRadius = 40.0 * mm;
   fCylLength = 6 * 92.0 * mm;
-
+  fNbOfSegments = 6;
+}
+if(fDetectorName == "F7"){
+  fICsizeX = 334 * mm;   
+  fICsizeY = 334 * mm;  
+  fICsizeZ = 586 * mm;  
+  fCylRadius = 100.0 * mm;   
+  fCylLength = 408.0 * mm;   
+  fNbOfSegments = 6;
+}
+if(fDetectorName == "F8"){
+  fICsizeX = 334 * mm;   
+  fICsizeY = 334 * mm;  
+  fICsizeZ = 670 * mm;  
+  fCylRadius = 60.0 * mm;   
+  fCylLength = 560.0 * mm;   
+  fNbOfSegments = 6;
+}
+if(fDetectorName == "F11"){
+  fICsizeX = 396 * mm;
+fICsizeY = 285 * mm;
+fICsizeZ = 660 * mm;
+fElectrodeX = 240 * mm;
+fElectrodeY = 150 * mm;
+fElectrodeZ = 450 * mm;
+ fNbOfSegments = 6;
+}
   fLogicIC = nullptr;
   fLogicCylinder = nullptr;
   fScoringVolume = nullptr;
@@ -75,9 +105,11 @@ DetectorConstruction::DetectorConstruction()
   fStepLimit = nullptr;
   fCheckOverlaps = false;
 // segmentation parameters
-    fNbOfSegments = 6;
-  fSegmentLength = fCylLength / fNbOfSegments;  
+
+  
+  fSegmentLength = fCylLength / fNbOfSegments;
   fSegmentSpacing = fSegmentLength; 
+
 
   fLogicSegment = new G4LogicalVolume*[fNbOfSegments];
  fSegmentSDNames = new G4String[fNbOfSegments];  // 新增
@@ -112,21 +144,35 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
 void DetectorConstruction::DefineMaterials()
 {
-  // Material definition
 
   G4NistManager* nistManager = G4NistManager::Instance();
-  // Air defined using NIST Manager
   nistManager->FindOrBuildMaterial("G4_AIR");
-//P-10 gas defined using NIST Manager
-  G4double density = 1.5632 * mg / cm3;
+  G4double density_P10 = 1.5632 * mg / cm3;
+  G4double density_Xe = 2.86 * mg / cm3; 
   G4double temperature = 293.15 * kelvin;
-  G4double pressure = 1.0 * atmosphere;
+  if(fDetectorName == "F3" || fDetectorName == "F8" || fDetectorName == "F11"){
+pressure = 1.0 * atmosphere;
+  }
+else if(fDetectorName == "F7"){
+pressure = 0.8816 * atmosphere;
+  }
 
-  G4Material* P10 = new G4Material("P10", density, 2, kStateGas, temperature, pressure);
+  G4Material* P10 = new G4Material("P10", density_P10, 2, kStateGas, temperature, pressure);
   P10->AddMaterial(nistManager->FindOrBuildMaterial("G4_Ar"), 0.9);
   P10->AddMaterial(nistManager->FindOrBuildMaterial("G4_METHANE"), 0.1);
+
+  G4Material* Xe = new G4Material("Xe", density_Xe, 2, kStateGas, temperature, pressure);
+  Xe->AddMaterial(nistManager->FindOrBuildMaterial("G4_Xe"), 0.7);
+  Xe->AddMaterial(nistManager->FindOrBuildMaterial("G4_METHANE"), 0.3);
+
+if(fDetectorName == "F3" || fDetectorName == "F8" || fDetectorName == "F11"){
 fICMaterial = P10;
   fCylinderMaterial = P10;
+}
+if(fDetectorName == "F7"){
+fICMaterial = Xe;
+  fCylinderMaterial = Xe;
+}
   // Print materials
   G4cout << "Created materials:" << G4endl;
   G4cout << "  IC Material: " << fICMaterial->GetName() << G4endl;
@@ -174,6 +220,7 @@ new G4PVPlacement(nullptr,
                     0,
                     fCheckOverlaps);
   // Cylinder
+  if(fDetectorName == "F3" || fDetectorName == "F7" || fDetectorName == "F8"){
 G4double firstPosZ = -fCylLength / 2.0 + fSegmentLength / 2.0;
   G4double halfSegmentLen = 0.5 * fSegmentLength;
   G4VisAttributes segmentVisAtt(G4Colour::Yellow());
@@ -201,6 +248,46 @@ G4String physName = "SegmentPV_" + std::to_string(copyNo);
                       copyNo,        // 拷贝编号，用于区分
                       fCheckOverlaps);
     }
+  }
+if(fDetectorName == "F11"){
+  G4double fSegmentLength = fElectrodeZ / fNbOfSegments;
+
+G4double firstPosZ = -fElectrodeZ/2.0 + fSegmentLength/2.0;
+
+G4VisAttributes segmentVisAtt(G4Colour::Yellow());
+
+for (G4int copyNo = 0; copyNo < fNbOfSegments; copyNo++) {
+    G4double zPos = firstPosZ + copyNo * fSegmentLength;
+    G4String solidName =
+        "SegmentSolid_" + std::to_string(copyNo);
+    auto solidSegment =
+        new G4Box(
+            solidName,
+            fElectrodeX/2.0,      // X半长 = 120 mm
+            fElectrodeY/2.0,      // Y半长 = 75 mm
+            fSegmentLength/2.0    // Z半长 = 37.5 mm
+        );
+    G4String logicName = "SegmentLV_" + std::to_string(copyNo);
+    fLogicSegment[copyNo] =
+        new G4LogicalVolume(
+            solidSegment,
+            fCylinderMaterial,
+            logicName);
+
+    fLogicSegment[copyNo]->SetVisAttributes(segmentVisAtt);
+    G4String physName =
+        "SegmentPV_" + std::to_string(copyNo);
+    new G4PVPlacement(
+        nullptr,
+        G4ThreeVector(0.0, 0.0, zPos),
+        fLogicSegment[copyNo],
+        physName,
+        fLogicIC,
+        false,
+        copyNo,
+        fCheckOverlaps);
+}
+}
 ///////////
   G4VisAttributes boxVisAtt(G4Colour::Cyan());
   G4VisAttributes cylinderVisAtt(G4Colour::Yellow());
@@ -211,14 +298,8 @@ G4String physName = "SegmentPV_" + std::to_string(copyNo);
   // fLogicCylinder->SetVisAttributes(cylinderVisAtt);
 
   
-
-  
   return worldPV;
   }
-
-
-
-
 
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -254,7 +335,8 @@ for (G4int i = 0; i < fNbOfSegments; ++i) {
   G4cout << "Ionization Chamber: " << fICsizeX / cm << " x " 
          << fICsizeY / cm << " x " << fICsizeZ / cm << " cm" << G4endl;
   G4cout << "Gas Cylinder: radius = " << fCylRadius / cm 
-         << " cm, length = " << fCylLength / cm << " cm" << G4endl;
+         << " cm, length = " << fCylLength / cm << " cm" 
+         << " SegmentLength = " << fSegmentLength / cm << " cm" << G4endl;
   G4cout << "IC Material: " << fICMaterial->GetName() << G4endl;
   G4cout << "Cylinder Material: " << fCylinderMaterial->GetName() << G4endl;
  G4cout << "Sensitive Detectors: " << G4endl;
@@ -270,14 +352,8 @@ void DetectorConstruction::SetICMaterial(G4String materialName)
   G4NistManager* nistManager = G4NistManager::Instance();
   
   G4Material* newMaterial = nullptr;
-  
-  // 检查是否是P-10（自定义材料）
-  if (materialName == "P10") {
-    newMaterial = fICMaterial;  // 使用已定义的P-10
-  } else {
-    newMaterial = nistManager->FindOrBuildMaterial(materialName);
-  }
-  
+newMaterial = G4Material::GetMaterial(materialName);
+ 
   if (newMaterial && fLogicIC) {
     fLogicIC->SetMaterial(newMaterial);
     G4cout << G4endl << "----> Ionization chamber material set to: " 
@@ -289,49 +365,11 @@ void DetectorConstruction::SetICMaterial(G4String materialName)
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-// void DetectorConstruction::SetCylinderMaterial(G4String materialName)
-// {
-//   G4NistManager* nistManager = G4NistManager::Instance();
-  
-//   G4Material* newMaterial = nullptr;
-  
-//   // 检查是否是氩气（自定义材料）
-//   if (materialName == "P10") {
-//     newMaterial = fCylinderMaterial;
-//   } else if (materialName == "P10") {
-//     newMaterial = fICMaterial;
-//   } else {
-//     newMaterial = nistManager->FindOrBuildMaterial(materialName);
-//   }
-  
-//   if (newMaterial && fLogicCylinder) {
-//     fLogicCylinder->SetMaterial(newMaterial);
-//     G4cout << G4endl << "----> Cylinder gas material set to: " 
-//            << newMaterial->GetName() << G4endl;
-//   } else {
-//     G4cout << G4endl << "--> WARNING: Material " << materialName 
-//            << " not found or logic volume not ready" << G4endl;
-//   }
-// }
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void DetectorConstruction::SetCylinderMaterial(G4String materialName)
 {
   G4NistManager* nistManager = G4NistManager::Instance();
   G4Material* newMaterial = nullptr;
-
-  // 处理自定义材料（如 P10）
-  if (materialName == "P10") {
-    // 使用已经构造好的 P10 材料（注意 fCylinderMaterial 在 DefineMaterials 中已创建）
-    newMaterial = fCylinderMaterial;
-  } else {
-    newMaterial = nistManager->FindOrBuildMaterial(materialName);
-  }
-
-  if (!newMaterial) {
-    G4cout << "--> WARNING: Material " << materialName << " not found!" << G4endl;
-    return;
-  }
+newMaterial = G4Material::GetMaterial(materialName);
 
   // 遍历所有分段，设置相同材料（全局）
   for (G4int i = 0; i < fNbOfSegments; ++i) {
@@ -345,27 +383,7 @@ void DetectorConstruction::SetCylinderMaterial(G4String materialName)
          << " (applied to all " << fNbOfSegments << " segments)" << G4endl;
 }
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-void DetectorConstruction::SetICSize(G4double x, G4double y, G4double z)
-{
-  fICsizeX = x;
-  fICsizeY = y;
-  fICsizeZ = z;
-  
-  // 注意：改变尺寸需要重建几何，这里只保存参数
-  G4cout << G4endl << "----> IC size updated: " << x / cm << " x " 
-         << y / cm << " x " << z / cm << " cm" << G4endl;
-  G4cout << "    (Geometry will be updated on next run)" << G4endl;
-}
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-void DetectorConstruction::SetCylinderSize(G4double radius, G4double length)
-{
-  fCylRadius = radius;
-  fCylLength = length;
-  
-  G4cout << G4endl << "----> Cylinder size updated: radius = " << radius / cm 
-         << " cm, length = " << length / cm << " cm" << G4endl;
-  G4cout << "    (Geometry will be updated on next run)" << G4endl;
-}
+
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void DetectorConstruction::SetMaxStep(G4double maxStep)
 {

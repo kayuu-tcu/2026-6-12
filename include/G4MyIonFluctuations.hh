@@ -54,7 +54,7 @@
 #include "G4ParticleDefinition.hh"
 
 class G4Pow;
-class G4UniversalFluctuation;
+class G4MyUniversalFluctuation;
 
 class G4MyIonFluctuations : public G4VEmFluctuationModel
 {
@@ -97,7 +97,7 @@ private:
   G4double RelativisticFactor(const G4Material*, G4double Zeff);
 
   const G4ParticleDefinition* particle = nullptr;
-  G4UniversalFluctuation* uniFluct;
+  G4MyUniversalFluctuation* uniFluct;
   G4Pow* g4calc; 
 
   G4double particleMass;

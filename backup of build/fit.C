@@ -1,75 +1,194 @@
 void fit()
 {
-    TFile* file = TFile::Open("Edeposit.root");
-    TTree* tree = (TTree*)file->Get("tree");
-tree->SetAlias("Edep_sum","Edep0 + Edep1 + Edep2 + Edep3 + Edep4 + Edep5");
-tree->SetAlias("IonEdep_sum","IonEdep0 + IonEdep1 + IonEdep2 + IonEdep3 + IonEdep4 + IonEdep5");
+    //========================
+    // 选择使用哪种量
+    //========================
+    TString var = "Edep_sum";
+    // TString var = "Edep_sum";
 
-std::vector<double> z_vec;
-    std::vector<double> res_vec;
-    std::vector<double> err_vec;
-    
-    for (int z = 23; z <= 28; z++)
+    //========================
+    // 打开文件
+    //========================
+    TFile* file1 = TFile::Open("Edeposit_Xe_Ati_0.5atm.root");
+    TFile* file2 = TFile::Open("Edeposit_Xe_Ati_1.5atm.root");
+
+    TTree* tree1 = (TTree*)file1->Get("tree");
+    TTree* tree2 = (TTree*)file2->Get("tree");
+
+    //========================
+    // alias
+    //========================
+    tree1->SetAlias("Edep_sum",
+        "Edep0 + Edep1 + Edep2 + Edep3 + Edep4 + Edep5");
+
+    tree1->SetAlias("IonEdep_sum",
+        "IonEdep0 + IonEdep1 + IonEdep2 + IonEdep3 + IonEdep4 + IonEdep5");
+    tree1->SetAlias("e_Edep_sum","ElecEdep0 + ElecEdep1 + ElecEdep2 + ElecEdep3 + ElecEdep4 + ElecEdep5");
+    tree2->SetAlias("Edep_sum",
+        "Edep0 + Edep1 + Edep2 + Edep3 + Edep4 + Edep5");
+
+    tree2->SetAlias("IonEdep_sum",
+        "IonEdep0 + IonEdep1 + IonEdep2 + IonEdep3 + IonEdep4 + IonEdep5");
+    tree2->SetAlias("e_Edep_sum","ElecEdep0 + ElecEdep1 + ElecEdep2 + ElecEdep3 + ElecEdep4 + ElecEdep5");
+
+    //========================
+    // 存储数据
+    //========================
+    std::vector<double> z_vec;
+
+    std::vector<double> res1_vec;
+    std::vector<double> err1_vec;
+
+    std::vector<double> res2_vec;
+    std::vector<double> err2_vec;
+
+    //========================
+    // loop over Z
+    //========================
+    for (int z = 70; z <= 92; z++)
     {
-        // 1. 构造 cut
-        TCut cut = Form("Z == %d", z);
-        // 2. 每次循环用不同 histogram 名字（非常重要！）
-        TString hname = Form("h_%d", z);
-        TH1D *h = new TH1D(hname, "", 1000, 0, 1400);
-
-        // 3. 填充（不画图）
-        tree->Draw(Form("Edep_sum>>%s", hname.Data()), cut, "goff");
-       double peak = h->GetBinCenter(h->GetMaximumBin());
-
-       TF1 *gaus = new TF1("gaus", "gaus", peak - 50, peak + 50);
-        gaus->SetParameters(h->GetMaximum(), peak, 5.0); 
-
-        // 5. 高斯拟合（建议加范围！）
-        h->Fit(gaus, "QRL");
-        // 如果不稳 → 改成：
-        // h->Fit("gaus", "Q", "", 180, 240);
-
-        TF1 *fitFunc = h->GetFunction("gaus");
-
-        if (!fitFunc) {
-            std::cout << "Z = " << z << "  Fit failed!" << std::endl;
-             delete h;
-            continue;
-        }
-
-        // 6. 取参数
-        double mean  = fitFunc->GetParameter(1);
-        double sigma = fitFunc->GetParameter(2);
-
-        double mean_err  = fitFunc->GetParError(1);
-        double sigma_err = fitFunc->GetParError(2);
-        double resolution = (sigma / mean) * 100.0;
-        double resolution_err = resolution * sqrt(pow(sigma_err/sigma, 2) + pow(mean_err/mean, 2));
-
-        // 存储数据
         z_vec.push_back(z);
-        res_vec.push_back(resolution);
-        err_vec.push_back(resolution_err);
 
+        TCut cut = Form("Z == %d", z);
 
-        // 7. 输出
-        std::cout << "Z = " << z 
-                  << "  Mean = " << mean << " ± " << mean_err
-                  << "  Resolution = " << resolution << " ± " << resolution_err << " %"
+        //==================================================
+        // P10
+        //==================================================
+        TString hname1 = Form("h1_%d", z);
+
+        TH1D *h1 = new TH1D(hname1, "", 1000, 0, 5000);
+
+        tree1->Draw(Form("%s>>%s", var.Data(), hname1.Data()),
+                    cut,
+                    "goff");
+
+        double peak1 = h1->GetBinCenter(h1->GetMaximumBin());
+
+        TF1 *gaus1 = new TF1(Form("gaus1_%d", z),
+                             "gaus",
+                             peak1 - 50,
+                             peak1 + 50);
+
+        gaus1->SetParameters(h1->GetMaximum(), peak1, 5.0);
+
+        h1->Fit(gaus1, "QRL");
+
+        TF1 *fitFunc1 = h1->GetFunction(Form("gaus1_%d", z));
+
+        double mean1  = fitFunc1->GetParameter(1);
+        double sigma1 = fitFunc1->GetParameter(2);
+
+        double mean1_err  = fitFunc1->GetParError(1);
+        double sigma1_err = fitFunc1->GetParError(2);
+
+        double resolution1 =
+            (sigma1 / mean1) * 100.0;
+
+        double resolution1_err =
+            resolution1 *
+            sqrt(pow(sigma1_err / sigma1, 2)
+            + pow(mean1_err / mean1, 2));
+
+        res1_vec.push_back(resolution1);
+        err1_vec.push_back(resolution1_err);
+
+        //==================================================
+        // Xe
+        //==================================================
+        TString hname2 = Form("h2_%d", z);
+
+        TH1D *h2 = new TH1D(hname2, "", 1000, 0, 6000);
+
+        tree2->Draw(Form("%s>>%s", var.Data(), hname2.Data()),
+                    cut,
+                    "goff");
+
+        double peak2 = h2->GetBinCenter(h2->GetMaximumBin());
+
+        TF1 *gaus2 = new TF1(Form("gaus2_%d", z),
+                             "gaus",
+                             peak2 - 50,
+                             peak2 + 50);
+
+        gaus2->SetParameters(h2->GetMaximum(), peak2, 5.0);
+
+        h2->Fit(gaus2, "QRL");
+
+        TF1 *fitFunc2 = h2->GetFunction(Form("gaus2_%d", z));
+
+        double mean2  = fitFunc2->GetParameter(1);
+        double sigma2 = fitFunc2->GetParameter(2);
+
+        double mean2_err  = fitFunc2->GetParError(1);
+        double sigma2_err = fitFunc2->GetParError(2);
+
+        double resolution2 =
+            (sigma2 / mean2) * 100.0;
+
+        double resolution2_err =
+            resolution2 *
+            sqrt(pow(sigma2_err / sigma2, 2)
+            + pow(mean2_err / mean2, 2));
+
+        res2_vec.push_back(resolution2);
+        err2_vec.push_back(resolution2_err);
+
+        std::cout << "Z = " << z
+                  << "   P10 Resolution = "
+                  << resolution1 << " ± "
+                  << resolution1_err << " %"
+                  << "   Xe Resolution = "
+                  << resolution2 << " ± "
+                  << resolution2_err << " %"
                   << std::endl;
-                
 
-        delete h;
+        delete h1;
+        delete h2;
     }
-    // ========== 画图部分 ==========
-    TCanvas *c1 = new TCanvas("c1", "Resolution vs Z", 800, 600);
-    TGraphErrors *gr = new TGraphErrors(z_vec.size(), &z_vec[0], &res_vec[0], nullptr, &err_vec[0]);
 
-    gr->SetTitle("Energy Resolution;Z;Resolution (%)");
-    gr->SetMarkerStyle(20);
-    gr->SetMarkerColor(kBlue);
-    gr->SetLineColor(kBlue);
-    gr->SetLineWidth(2);
+    //========================
+    // 作图
+    //========================
+    TCanvas *c1 = new TCanvas(
+        "c1",
+        "Resolution Comparison",
+        800,
+        600);
 
-    gr->Draw("AP");
+    TGraphErrors *gr1 = new TGraphErrors(
+        z_vec.size(),
+        &z_vec[0],
+        &res1_vec[0],
+        nullptr,
+        &err1_vec[0]);
+
+    TGraphErrors *gr2 = new TGraphErrors(
+        z_vec.size(),
+        &z_vec[0],
+        &res2_vec[0],
+        nullptr,
+        &err2_vec[0]);
+
+    gr1->SetTitle(
+        Form("%s Resolution Comparison;Z;Resolution (%%)",
+        var.Data()));
+
+    gr1->SetMarkerStyle(20);
+    gr1->SetMarkerColor(kBlue);
+    gr1->SetLineColor(kBlue);
+
+    gr2->SetMarkerStyle(21);
+    gr2->SetMarkerColor(kRed);
+    gr2->SetLineColor(kRed);
+
+    gr1->Draw("AP");
+    gr1->GetYaxis()->SetRangeUser(0.2,0.5);
+    gr2->Draw("P SAME");
+
+    auto leg = new TLegend(0.65,0.75,0.88,0.88);
+
+    leg->AddEntry(gr1,"0.5atm","lp");
+    leg->AddEntry(gr2,"1.5atm","lp");
+
+    leg->Draw();
 }

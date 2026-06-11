@@ -66,13 +66,13 @@ class DetectorConstruction : public G4VUserDetectorConstruction
     // Set methods
 void SetICMaterial(G4String materialName);
   void SetCylinderMaterial(G4String materialName);
-  void SetICSize(G4double x, G4double y, G4double z);
-  void SetCylinderSize(G4double radius, G4double length);
   void SetMaxStep(G4double maxStep);
   void SetCheckOverlaps(G4bool checkOverlaps);
 
 
   private:
+  G4String fDetectorName;
+
     // methods
 G4LogicalVolume* GetScoringVolume() const { return fScoringVolume; }
   G4LogicalVolume* GetICVolume() const { return fLogicIC; }
@@ -84,7 +84,11 @@ G4String* fSegmentSDNames;
   G4double fICsizeZ;
   G4double fCylRadius;
   G4double fCylLength;
-   
+  G4double fElectrodeX;
+  G4double fElectrodeY;
+  G4double fElectrodeZ;
+  G4double pressure;
+
 // volumes
   G4LogicalVolume* fLogicIC;
   G4LogicalVolume* fLogicCylinder;

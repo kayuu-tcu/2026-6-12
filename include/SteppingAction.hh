@@ -1,0 +1,39 @@
+#ifndef B2SteppingAction_h
+#define B2SteppingAction_h 1
+
+#include "ChargeStateTable.hh"
+
+#include "G4UserSteppingAction.hh"
+#include "globals.hh"
+
+class G4Step;
+class G4Material;
+class G4ThreeVector;
+
+namespace B2
+{
+
+class SteppingAction : public G4UserSteppingAction
+{
+  public:
+    SteppingAction();
+    ~SteppingAction() override = default;
+
+    void UserSteppingAction(const G4Step* step) override;
+
+  private:
+    double GetP10MeanFreePathCm(G4int projectileZ,
+                                G4double energyMeVu,
+                                G4int fromDQ,
+                                G4int toDQ,
+                                const G4Material* material);
+
+    static G4bool IsP10Material(const G4Material* material);
+    static G4int RoundChargeToInteger(G4double charge);
+
+    ChargeStateTable fChargeStateTable;
+};
+
+}  // namespace B2
+
+#endif

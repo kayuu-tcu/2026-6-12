@@ -2,7 +2,7 @@
 # of the B2 example when running in interactive mode
 #
 # Open a viewer
-/vis/open OGLSX
+/vis/open OGL
 # This opens the default viewer - see examples/basic/B1/vis.mac for a
 # more comprehensive overview of options. Also the documentation.
 #
@@ -64,3 +64,5 @@
 #
 # For file-based drivers, use this to create an empty detector view:
 #/vis/viewer/flush
+
+

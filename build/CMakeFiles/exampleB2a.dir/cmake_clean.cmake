@@ -7,6 +7,7 @@ file(REMOVE_RECURSE
   "CMakeFiles/exampleB2a.dir/src/G4MyEmLivermorePhysics.cc.o"
   "CMakeFiles/exampleB2a.dir/src/G4MyEmStandUtil.cc.o"
   "CMakeFiles/exampleB2a.dir/src/G4MyIonFluctuations.cc.o"
+  "CMakeFiles/exampleB2a.dir/src/G4MyUniversalFluctuation.cc.o"
   "CMakeFiles/exampleB2a.dir/src/G4MyionIonisation.cc.o"
   "CMakeFiles/exampleB2a.dir/src/MyQBBC.cc.o"
   "CMakeFiles/exampleB2a.dir/src/PrimaryGeneratorAction.cc.o"

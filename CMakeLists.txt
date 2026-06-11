@@ -46,3 +46,8 @@ foreach(_script ${EXAMPLEB2A_SCRIPTS})
     COPYONLY
     )
 endforeach()
+
+# Copy charge-state cross-section tables to the build directory.
+#
+file(COPY ${PROJECT_SOURCE_DIR}/data
+     DESTINATION ${PROJECT_BINARY_DIR})
