@@ -107,6 +107,20 @@ void RunAction::BeginOfRunAction(const G4Run*)
   // analysisManager->CreateNtupleDColumn("EnterY4");
   // analysisManager->CreateNtupleDColumn("EnterY5");
   analysisManager->CreateNtupleDColumn("InitialEnergy");
+  analysisManager->CreateNtupleIColumn("QEnter0");
+  analysisManager->CreateNtupleIColumn("QEnter1");
+  analysisManager->CreateNtupleIColumn("QEnter2");
+  analysisManager->CreateNtupleIColumn("QEnter3");
+  analysisManager->CreateNtupleIColumn("QEnter4");
+  analysisManager->CreateNtupleIColumn("QEnter5");
+  analysisManager->CreateNtupleIColumn("QExit0");
+  analysisManager->CreateNtupleIColumn("QExit1");
+  analysisManager->CreateNtupleIColumn("QExit2");
+  analysisManager->CreateNtupleIColumn("QExit3");
+  analysisManager->CreateNtupleIColumn("QExit4");
+  analysisManager->CreateNtupleIColumn("QExit5");
+  analysisManager->CreateNtupleIColumn("QFinal");
+  analysisManager->CreateNtupleIColumn("NChargeChanges");
 
   analysisManager->FinishNtuple(ntupleId);
   //  G4int electronNtupleId = analysisManager->CreateNtuple("electron", "Electron initial kinetic energy");

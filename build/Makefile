@@ -177,6 +177,33 @@ src/ActionInitialization.cc.s:
 	$(MAKE) -f CMakeFiles/exampleB2a.dir/build.make CMakeFiles/exampleB2a.dir/src/ActionInitialization.cc.s
 .PHONY : src/ActionInitialization.cc.s
 
+src/ChargeStateTable.o: src/ChargeStateTable.cc.o
+
+.PHONY : src/ChargeStateTable.o
+
+# target to build an object file
+src/ChargeStateTable.cc.o:
+	$(MAKE) -f CMakeFiles/exampleB2a.dir/build.make CMakeFiles/exampleB2a.dir/src/ChargeStateTable.cc.o
+.PHONY : src/ChargeStateTable.cc.o
+
+src/ChargeStateTable.i: src/ChargeStateTable.cc.i
+
+.PHONY : src/ChargeStateTable.i
+
+# target to preprocess a source file
+src/ChargeStateTable.cc.i:
+	$(MAKE) -f CMakeFiles/exampleB2a.dir/build.make CMakeFiles/exampleB2a.dir/src/ChargeStateTable.cc.i
+.PHONY : src/ChargeStateTable.cc.i
+
+src/ChargeStateTable.s: src/ChargeStateTable.cc.s
+
+.PHONY : src/ChargeStateTable.s
+
+# target to generate assembly for a file
+src/ChargeStateTable.cc.s:
+	$(MAKE) -f CMakeFiles/exampleB2a.dir/build.make CMakeFiles/exampleB2a.dir/src/ChargeStateTable.cc.s
+.PHONY : src/ChargeStateTable.cc.s
+
 src/DetectorConstruction.o: src/DetectorConstruction.cc.o
 
 .PHONY : src/DetectorConstruction.o
@@ -393,6 +420,33 @@ src/G4MyionIonisation.cc.s:
 	$(MAKE) -f CMakeFiles/exampleB2a.dir/build.make CMakeFiles/exampleB2a.dir/src/G4MyionIonisation.cc.s
 .PHONY : src/G4MyionIonisation.cc.s
 
+src/IonChargeInfo.o: src/IonChargeInfo.cc.o
+
+.PHONY : src/IonChargeInfo.o
+
+# target to build an object file
+src/IonChargeInfo.cc.o:
+	$(MAKE) -f CMakeFiles/exampleB2a.dir/build.make CMakeFiles/exampleB2a.dir/src/IonChargeInfo.cc.o
+.PHONY : src/IonChargeInfo.cc.o
+
+src/IonChargeInfo.i: src/IonChargeInfo.cc.i
+
+.PHONY : src/IonChargeInfo.i
+
+# target to preprocess a source file
+src/IonChargeInfo.cc.i:
+	$(MAKE) -f CMakeFiles/exampleB2a.dir/build.make CMakeFiles/exampleB2a.dir/src/IonChargeInfo.cc.i
+.PHONY : src/IonChargeInfo.cc.i
+
+src/IonChargeInfo.s: src/IonChargeInfo.cc.s
+
+.PHONY : src/IonChargeInfo.s
+
+# target to generate assembly for a file
+src/IonChargeInfo.cc.s:
+	$(MAKE) -f CMakeFiles/exampleB2a.dir/build.make CMakeFiles/exampleB2a.dir/src/IonChargeInfo.cc.s
+.PHONY : src/IonChargeInfo.cc.s
+
 src/MyQBBC.o: src/MyQBBC.cc.o
 
 .PHONY : src/MyQBBC.o
@@ -474,6 +528,33 @@ src/RunAction.cc.s:
 	$(MAKE) -f CMakeFiles/exampleB2a.dir/build.make CMakeFiles/exampleB2a.dir/src/RunAction.cc.s
 .PHONY : src/RunAction.cc.s
 
+src/SteppingAction.o: src/SteppingAction.cc.o
+
+.PHONY : src/SteppingAction.o
+
+# target to build an object file
+src/SteppingAction.cc.o:
+	$(MAKE) -f CMakeFiles/exampleB2a.dir/build.make CMakeFiles/exampleB2a.dir/src/SteppingAction.cc.o
+.PHONY : src/SteppingAction.cc.o
+
+src/SteppingAction.i: src/SteppingAction.cc.i
+
+.PHONY : src/SteppingAction.i
+
+# target to preprocess a source file
+src/SteppingAction.cc.i:
+	$(MAKE) -f CMakeFiles/exampleB2a.dir/build.make CMakeFiles/exampleB2a.dir/src/SteppingAction.cc.i
+.PHONY : src/SteppingAction.cc.i
+
+src/SteppingAction.s: src/SteppingAction.cc.s
+
+.PHONY : src/SteppingAction.s
+
+# target to generate assembly for a file
+src/SteppingAction.cc.s:
+	$(MAKE) -f CMakeFiles/exampleB2a.dir/build.make CMakeFiles/exampleB2a.dir/src/SteppingAction.cc.s
+.PHONY : src/SteppingAction.cc.s
+
 src/TrackerHit.o: src/TrackerHit.cc.o
 
 .PHONY : src/TrackerHit.o
@@ -543,6 +624,9 @@ help:
 	@echo "... src/ActionInitialization.o"
 	@echo "... src/ActionInitialization.i"
 	@echo "... src/ActionInitialization.s"
+	@echo "... src/ChargeStateTable.o"
+	@echo "... src/ChargeStateTable.i"
+	@echo "... src/ChargeStateTable.s"
 	@echo "... src/DetectorConstruction.o"
 	@echo "... src/DetectorConstruction.i"
 	@echo "... src/DetectorConstruction.s"
@@ -567,6 +651,9 @@ help:
 	@echo "... src/G4MyionIonisation.o"
 	@echo "... src/G4MyionIonisation.i"
 	@echo "... src/G4MyionIonisation.s"
+	@echo "... src/IonChargeInfo.o"
+	@echo "... src/IonChargeInfo.i"
+	@echo "... src/IonChargeInfo.s"
 	@echo "... src/MyQBBC.o"
 	@echo "... src/MyQBBC.i"
 	@echo "... src/MyQBBC.s"
@@ -576,6 +663,9 @@ help:
 	@echo "... src/RunAction.o"
 	@echo "... src/RunAction.i"
 	@echo "... src/RunAction.s"
+	@echo "... src/SteppingAction.o"
+	@echo "... src/SteppingAction.i"
+	@echo "... src/SteppingAction.s"
 	@echo "... src/TrackerHit.o"
 	@echo "... src/TrackerHit.i"
 	@echo "... src/TrackerHit.s"

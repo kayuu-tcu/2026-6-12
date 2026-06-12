@@ -1,6 +1,6 @@
 void Esiga()
 {
-    TFile* file = TFile::Open("Edeposit_Xe_25-60.root");
+    TFile* file = TFile::Open("Edeposit.root");
     TTree* tree = (TTree*)file->Get("tree");
 tree->SetAlias("Edep_sum","Edep0 + Edep1 + Edep2 + Edep3 + Edep4 + Edep5");
 tree->SetAlias("IonEdep_sum","IonEdep0 + IonEdep1 + IonEdep2 + IonEdep3 + IonEdep4 + IonEdep5");

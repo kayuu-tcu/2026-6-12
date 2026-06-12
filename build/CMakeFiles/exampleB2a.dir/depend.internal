@@ -438,9 +438,11 @@ CMakeFiles/exampleB2a.dir/exampleB2a.cc.o
  /home/g2581902/geant4/examples/basic/B8/B2a/exampleB2a.cc
 CMakeFiles/exampleB2a.dir/src/ActionInitialization.cc.o
  ../include/ActionInitialization.hh
+ ../include/ChargeStateTable.hh
  ../include/EventAction.hh
  ../include/PrimaryGeneratorAction.hh
  ../include/RunAction.hh
+ ../include/SteppingAction.hh
  /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/DualRand.h
  /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/JamesRandom.h
  /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/MTwistEngine.h
@@ -490,6 +492,8 @@ CMakeFiles/exampleB2a.dir/src/ActionInitialization.cc.o
  /home/g2581902/geant4-install/include/Geant4/CLHEP/Utility/defs.h
  /home/g2581902/geant4-install/include/Geant4/CLHEP/Utility/memory.h
  /home/g2581902/geant4-install/include/Geant4/CLHEP/Utility/thread_local.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/ThreeVector.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/ThreeVector.icc
  /home/g2581902/geant4-install/include/Geant4/G4AccType.hh
  /home/g2581902/geant4-install/include/Geant4/G4AccValue.hh
  /home/g2581902/geant4-install/include/Geant4/G4AccValue.icc
@@ -506,9 +510,11 @@ CMakeFiles/exampleB2a.dir/src/ActionInitialization.cc.o
  /home/g2581902/geant4-install/include/Geant4/G4String.hh
  /home/g2581902/geant4-install/include/Geant4/G4String.icc
  /home/g2581902/geant4-install/include/Geant4/G4Threading.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ThreeVector.hh
  /home/g2581902/geant4-install/include/Geant4/G4Types.hh
  /home/g2581902/geant4-install/include/Geant4/G4UserEventAction.hh
  /home/g2581902/geant4-install/include/Geant4/G4UserRunAction.hh
+ /home/g2581902/geant4-install/include/Geant4/G4UserSteppingAction.hh
  /home/g2581902/geant4-install/include/Geant4/G4VAccumulable.hh
  /home/g2581902/geant4-install/include/Geant4/G4VAccumulable.icc
  /home/g2581902/geant4-install/include/Geant4/G4VUserActionInitialization.hh
@@ -520,6 +526,9 @@ CMakeFiles/exampleB2a.dir/src/ActionInitialization.cc.o
  /home/g2581902/geant4-install/include/Geant4/templates.hh
  /home/g2581902/geant4-install/include/Geant4/tls.hh
  /home/g2581902/geant4/examples/basic/B8/B2a/src/ActionInitialization.cc
+CMakeFiles/exampleB2a.dir/src/ChargeStateTable.cc.o
+ ../include/ChargeStateTable.hh
+ /home/g2581902/geant4/examples/basic/B8/B2a/src/ChargeStateTable.cc
 CMakeFiles/exampleB2a.dir/src/DetectorConstruction.cc.o
  ../include/DetectorConstruction.hh
  ../include/DetectorMessenger.hh
@@ -859,6 +868,207 @@ CMakeFiles/exampleB2a.dir/src/DetectorMessenger.cc.o
  /home/g2581902/geant4-install/include/Geant4/tls.hh
  /home/g2581902/geant4/examples/basic/B8/B2a/src/DetectorMessenger.cc
 CMakeFiles/exampleB2a.dir/src/EventAction.cc.o
+ ../include/EventAction.hh
+ ../include/TrackerHit.hh
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Geometry/BasicVector3D.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Geometry/Normal3D.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Geometry/Point3D.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Geometry/Transform3D.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Geometry/Transform3D.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Geometry/Vector3D.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Units/PhysicalConstants.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Units/SystemOfUnits.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Utility/defs.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/AxisAngle.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/AxisAngle.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/LorentzVector.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/LorentzVector.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/Rotation.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/Rotation.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/RotationInterfaces.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/RotationInterfaces.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/RotationX.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/RotationX.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/RotationY.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/RotationY.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/RotationZ.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/RotationZ.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/ThreeVector.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/ThreeVector.icc
+ /home/g2581902/geant4-install/include/Geant4/G4AffineTransform.hh
+ /home/g2581902/geant4-install/include/Geant4/G4AffineTransform.icc
+ /home/g2581902/geant4-install/include/Geant4/G4Allocator.hh
+ /home/g2581902/geant4-install/include/Geant4/G4AllocatorPool.hh
+ /home/g2581902/geant4-install/include/Geant4/G4AnalysisManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4AnalysisManagerState.hh
+ /home/g2581902/geant4-install/include/Geant4/G4AnalysisUtilities.hh
+ /home/g2581902/geant4-install/include/Geant4/G4AnalysisVerbose.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ApplicationState.hh
+ /home/g2581902/geant4-install/include/Geant4/G4AutoLock.hh
+ /home/g2581902/geant4-install/include/Geant4/G4BaseAnalysisManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4BaseFileManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4BinScheme.hh
+ /home/g2581902/geant4-install/include/Geant4/G4CollectionNameVector.hh
+ /home/g2581902/geant4-install/include/Geant4/G4DCofThisEvent.hh
+ /home/g2581902/geant4-install/include/Geant4/G4DataVector.hh
+ /home/g2581902/geant4-install/include/Geant4/G4DataVector.icc
+ /home/g2581902/geant4-install/include/Geant4/G4DensityEffectCalculator.hh
+ /home/g2581902/geant4-install/include/Geant4/G4DynamicParticle.hh
+ /home/g2581902/geant4-install/include/Geant4/G4DynamicParticle.icc
+ /home/g2581902/geant4-install/include/Geant4/G4ElectronOccupancy.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Element.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ElementTable.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ElementVector.hh
+ /home/g2581902/geant4-install/include/Geant4/G4EnvironmentUtils.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Event.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Exception.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ExceptionSeverity.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Fcn.hh
+ /home/g2581902/geant4-install/include/Geant4/G4GenericAnalysisManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4GenericAnalysisManager.icc
+ /home/g2581902/geant4-install/include/Geant4/G4GenericFileManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4GenericFileManager.icc
+ /home/g2581902/geant4-install/include/Geant4/G4GeomSplitter.hh
+ /home/g2581902/geant4-install/include/Geant4/G4GlobalConfig.hh
+ /home/g2581902/geant4-install/include/Geant4/G4HCofThisEvent.hh
+ /home/g2581902/geant4-install/include/Geant4/G4HCtable.hh
+ /home/g2581902/geant4-install/include/Geant4/G4HnInformation.hh
+ /home/g2581902/geant4-install/include/Geant4/G4HnManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4IonisParamElm.hh
+ /home/g2581902/geant4-install/include/Geant4/G4IonisParamMat.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Isotope.hh
+ /home/g2581902/geant4-install/include/Geant4/G4IsotopeVector.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Log.hh
+ /home/g2581902/geant4-install/include/Geant4/G4LogicalVolume.hh
+ /home/g2581902/geant4-install/include/Geant4/G4LogicalVolume.icc
+ /home/g2581902/geant4-install/include/Geant4/G4LorentzVector.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Material.hh
+ /home/g2581902/geant4-install/include/Geant4/G4MaterialPropertiesIndex.hh
+ /home/g2581902/geant4-install/include/Geant4/G4MaterialPropertiesTable.hh
+ /home/g2581902/geant4-install/include/Geant4/G4MaterialPropertyVector.hh
+ /home/g2581902/geant4-install/include/Geant4/G4MaterialTable.hh
+ /home/g2581902/geant4-install/include/Geant4/G4NavigationHistory.hh
+ /home/g2581902/geant4-install/include/Geant4/G4NavigationHistory.icc
+ /home/g2581902/geant4-install/include/Geant4/G4NavigationHistoryPool.hh
+ /home/g2581902/geant4-install/include/Geant4/G4NavigationLevel.hh
+ /home/g2581902/geant4-install/include/Geant4/G4NavigationLevel.icc
+ /home/g2581902/geant4-install/include/Geant4/G4NavigationLevelRep.hh
+ /home/g2581902/geant4-install/include/Geant4/G4NavigationLevelRep.icc
+ /home/g2581902/geant4-install/include/Geant4/G4NtupleBookingManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4NtupleBookingManager.icc
+ /home/g2581902/geant4-install/include/Geant4/G4OrderedTable.hh
+ /home/g2581902/geant4-install/include/Geant4/G4PDefManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ParticleDefinition.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ParticleDefinition.icc
+ /home/g2581902/geant4-install/include/Geant4/G4ParticleMomentum.hh
+ /home/g2581902/geant4-install/include/Geant4/G4PhysicsFreeVector.hh
+ /home/g2581902/geant4-install/include/Geant4/G4PhysicsModelCatalog.hh
+ /home/g2581902/geant4-install/include/Geant4/G4PhysicsVector.hh
+ /home/g2581902/geant4-install/include/Geant4/G4PhysicsVector.icc
+ /home/g2581902/geant4-install/include/Geant4/G4PhysicsVectorType.hh
+ /home/g2581902/geant4-install/include/Geant4/G4PrimaryParticle.hh
+ /home/g2581902/geant4-install/include/Geant4/G4PrimaryVertex.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ReferenceCountedHandle.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Region.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Region.icc
+ /home/g2581902/geant4-install/include/Geant4/G4RotationMatrix.hh
+ /home/g2581902/geant4-install/include/Geant4/G4SDManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4SDStructure.hh
+ /home/g2581902/geant4-install/include/Geant4/G4SandiaTable.hh
+ /home/g2581902/geant4-install/include/Geant4/G4SensitiveVolumeList.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Step.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Step.icc
+ /home/g2581902/geant4-install/include/Geant4/G4StepPoint.hh
+ /home/g2581902/geant4-install/include/Geant4/G4StepPoint.icc
+ /home/g2581902/geant4-install/include/Geant4/G4StepStatus.hh
+ /home/g2581902/geant4-install/include/Geant4/G4SteppingControl.hh
+ /home/g2581902/geant4-install/include/Geant4/G4String.hh
+ /home/g2581902/geant4-install/include/Geant4/G4String.icc
+ /home/g2581902/geant4-install/include/Geant4/G4TH1ToolsManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4TH2ToolsManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4TH3ToolsManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4THitsCollection.hh
+ /home/g2581902/geant4-install/include/Geant4/G4THnManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4THnManager.icc
+ /home/g2581902/geant4-install/include/Geant4/G4THnMessenger.hh
+ /home/g2581902/geant4-install/include/Geant4/G4THnMessenger.icc
+ /home/g2581902/geant4-install/include/Geant4/G4THnToolsManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4THnToolsManager.icc
+ /home/g2581902/geant4-install/include/Geant4/G4TP1ToolsManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4TP2ToolsManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Threading.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ThreeVector.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Tokenizer.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ToolsAnalysisManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ToolsAnalysisManager.icc
+ /home/g2581902/geant4-install/include/Geant4/G4TouchableHandle.hh
+ /home/g2581902/geant4-install/include/Geant4/G4TouchableHistory.hh
+ /home/g2581902/geant4-install/include/Geant4/G4TouchableHistory.icc
+ /home/g2581902/geant4-install/include/Geant4/G4Track.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Track.icc
+ /home/g2581902/geant4-install/include/Geant4/G4TrackStatus.hh
+ /home/g2581902/geant4-install/include/Geant4/G4TrackVector.hh
+ /home/g2581902/geant4-install/include/Geant4/G4TrajectoryContainer.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Transform3D.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Types.hh
+ /home/g2581902/geant4-install/include/Geant4/G4UIcommand.hh
+ /home/g2581902/geant4-install/include/Geant4/G4UIdirectory.hh
+ /home/g2581902/geant4-install/include/Geant4/G4UImessenger.hh
+ /home/g2581902/geant4-install/include/Geant4/G4UIparameter.hh
+ /home/g2581902/geant4-install/include/Geant4/G4UserEventAction.hh
+ /home/g2581902/geant4-install/include/Geant4/G4VAnalysisManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4VAnalysisManager.icc
+ /home/g2581902/geant4-install/include/Geant4/G4VDigiCollection.hh
+ /home/g2581902/geant4-install/include/Geant4/G4VFileManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4VHit.hh
+ /home/g2581902/geant4-install/include/Geant4/G4VHitsCollection.hh
+ /home/g2581902/geant4-install/include/Geant4/G4VNtupleManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4VPhysicalVolume.hh
+ /home/g2581902/geant4-install/include/Geant4/G4VPhysicalVolume.icc
+ /home/g2581902/geant4-install/include/Geant4/G4VReadOutGeometry.hh
+ /home/g2581902/geant4-install/include/Geant4/G4VSDFilter.hh
+ /home/g2581902/geant4-install/include/Geant4/G4VSensitiveDetector.hh
+ /home/g2581902/geant4-install/include/Geant4/G4VTBaseHnManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4VTHnFileManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4VTouchable.hh
+ /home/g2581902/geant4-install/include/Geant4/G4VTrajectory.hh
+ /home/g2581902/geant4-install/include/Geant4/G4VUserEventInformation.hh
+ /home/g2581902/geant4-install/include/Geant4/G4VUserTrackInformation.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ios.hh
+ /home/g2581902/geant4-install/include/Geant4/evtdefs.hh
+ /home/g2581902/geant4-install/include/Geant4/geomdefs.hh
+ /home/g2581902/geant4-install/include/Geant4/geomwdefs.hh
+ /home/g2581902/geant4-install/include/Geant4/globals.hh
+ /home/g2581902/geant4-install/include/Geant4/pwdefs.hh
+ /home/g2581902/geant4-install/include/Geant4/templates.hh
+ /home/g2581902/geant4-install/include/Geant4/tls.hh
+ /home/g2581902/geant4-install/include/Geant4/tools/cid
+ /home/g2581902/geant4-install/include/Geant4/tools/cids
+ /home/g2581902/geant4-install/include/Geant4/tools/eqT
+ /home/g2581902/geant4-install/include/Geant4/tools/forit
+ /home/g2581902/geant4-install/include/Geant4/tools/histo/axes
+ /home/g2581902/geant4-install/include/Geant4/tools/histo/axis
+ /home/g2581902/geant4-install/include/Geant4/tools/histo/b1
+ /home/g2581902/geant4-install/include/Geant4/tools/histo/b2
+ /home/g2581902/geant4-install/include/Geant4/tools/histo/b3
+ /home/g2581902/geant4-install/include/Geant4/tools/histo/base_histo
+ /home/g2581902/geant4-install/include/Geant4/tools/histo/h1
+ /home/g2581902/geant4-install/include/Geant4/tools/histo/h1d
+ /home/g2581902/geant4-install/include/Geant4/tools/histo/h2
+ /home/g2581902/geant4-install/include/Geant4/tools/histo/h2d
+ /home/g2581902/geant4-install/include/Geant4/tools/histo/h3
+ /home/g2581902/geant4-install/include/Geant4/tools/histo/h3d
+ /home/g2581902/geant4-install/include/Geant4/tools/histo/histo_data
+ /home/g2581902/geant4-install/include/Geant4/tools/histo/p1
+ /home/g2581902/geant4-install/include/Geant4/tools/histo/p1d
+ /home/g2581902/geant4-install/include/Geant4/tools/histo/p2
+ /home/g2581902/geant4-install/include/Geant4/tools/histo/p2d
+ /home/g2581902/geant4-install/include/Geant4/tools/histo/profile_data
+ /home/g2581902/geant4-install/include/Geant4/tools/mem
+ /home/g2581902/geant4-install/include/Geant4/tools/ntuple_booking
+ /home/g2581902/geant4-install/include/Geant4/tools/typedefs
+ /home/g2581902/geant4-install/include/Geant4/trkdefs.hh
+ /home/g2581902/geant4/examples/basic/B8/B2a/src/EventAction.cc
 CMakeFiles/exampleB2a.dir/src/G4MyEmLivermorePhysics.cc.o
  ../include/G4MyEmLivermorePhysics.hh
  ../include/G4MyionIonisation.hh
@@ -1845,6 +2055,27 @@ CMakeFiles/exampleB2a.dir/src/G4MyionIonisation.cc.o
  /home/g2581902/geant4-install/include/Geant4/tls.hh
  /home/g2581902/geant4-install/include/Geant4/trkdefs.hh
  /home/g2581902/geant4/examples/basic/B8/B2a/src/G4MyionIonisation.cc
+CMakeFiles/exampleB2a.dir/src/IonChargeInfo.cc.o
+ ../include/IonChargeInfo.hh
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Units/SystemOfUnits.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Utility/defs.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/ThreeVector.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/ThreeVector.icc
+ /home/g2581902/geant4-install/include/Geant4/G4EnvironmentUtils.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Exception.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ExceptionSeverity.hh
+ /home/g2581902/geant4-install/include/Geant4/G4GlobalConfig.hh
+ /home/g2581902/geant4-install/include/Geant4/G4String.hh
+ /home/g2581902/geant4-install/include/Geant4/G4String.icc
+ /home/g2581902/geant4-install/include/Geant4/G4SystemOfUnits.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ThreeVector.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Types.hh
+ /home/g2581902/geant4-install/include/Geant4/G4VUserTrackInformation.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ios.hh
+ /home/g2581902/geant4-install/include/Geant4/globals.hh
+ /home/g2581902/geant4-install/include/Geant4/templates.hh
+ /home/g2581902/geant4-install/include/Geant4/tls.hh
+ /home/g2581902/geant4/examples/basic/B8/B2a/src/IonChargeInfo.cc
 CMakeFiles/exampleB2a.dir/src/MyQBBC.cc.o
  ../include/G4MyEmLivermorePhysics.hh
  ../include/MyQBBC.hh
@@ -2672,6 +2903,170 @@ CMakeFiles/exampleB2a.dir/src/RunAction.cc.o
  /home/g2581902/geant4-install/include/Geant4/trkdefs.hh
  /home/g2581902/geant4-install/include/Geant4/trkgdefs.hh
  /home/g2581902/geant4/examples/basic/B8/B2a/src/RunAction.cc
+CMakeFiles/exampleB2a.dir/src/SteppingAction.cc.o
+ ../include/ChargeStateTable.hh
+ ../include/IonChargeInfo.hh
+ ../include/SteppingAction.hh
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Geometry/BasicVector3D.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Geometry/Normal3D.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Geometry/Point3D.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Geometry/Transform3D.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Geometry/Transform3D.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Geometry/Vector3D.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/DualRand.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/JamesRandom.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/MTwistEngine.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/MixMaxRng.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandBinomial.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandBinomial.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandBit.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandBit.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandBreitWigner.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandBreitWigner.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandChiSquare.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandChiSquare.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandExpZiggurat.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandExponential.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandExponential.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandFlat.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandFlat.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandGamma.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandGamma.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandGauss.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandGauss.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandGaussQ.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandGaussQ.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandGaussZiggurat.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandGeneral.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandGeneral.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandLandau.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandLandau.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandPoisson.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandPoisson.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandPoissonQ.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandPoissonQ.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandStudentT.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandStudentT.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/Random.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/Random.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandomEngine.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RandomEngine.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/Randomize.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RanecuEngine.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/Ranlux64Engine.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RanluxEngine.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RanluxppEngine.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Random/RanshiEngine.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Units/PhysicalConstants.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Units/SystemOfUnits.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Utility/defs.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Utility/memory.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Utility/thread_local.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/AxisAngle.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/AxisAngle.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/LorentzVector.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/LorentzVector.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/Rotation.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/Rotation.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/RotationInterfaces.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/RotationInterfaces.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/RotationX.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/RotationX.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/RotationY.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/RotationY.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/RotationZ.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/RotationZ.icc
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/ThreeVector.h
+ /home/g2581902/geant4-install/include/Geant4/CLHEP/Vector/ThreeVector.icc
+ /home/g2581902/geant4-install/include/Geant4/G4AffineTransform.hh
+ /home/g2581902/geant4-install/include/Geant4/G4AffineTransform.icc
+ /home/g2581902/geant4-install/include/Geant4/G4Allocator.hh
+ /home/g2581902/geant4-install/include/Geant4/G4AllocatorPool.hh
+ /home/g2581902/geant4-install/include/Geant4/G4AutoLock.hh
+ /home/g2581902/geant4-install/include/Geant4/G4DataVector.hh
+ /home/g2581902/geant4-install/include/Geant4/G4DataVector.icc
+ /home/g2581902/geant4-install/include/Geant4/G4DensityEffectCalculator.hh
+ /home/g2581902/geant4-install/include/Geant4/G4DynamicParticle.hh
+ /home/g2581902/geant4-install/include/Geant4/G4DynamicParticle.icc
+ /home/g2581902/geant4-install/include/Geant4/G4ElectronOccupancy.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Element.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ElementTable.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ElementVector.hh
+ /home/g2581902/geant4-install/include/Geant4/G4EnvironmentUtils.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Exception.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ExceptionSeverity.hh
+ /home/g2581902/geant4-install/include/Geant4/G4GeomSplitter.hh
+ /home/g2581902/geant4-install/include/Geant4/G4GlobalConfig.hh
+ /home/g2581902/geant4-install/include/Geant4/G4IonisParamElm.hh
+ /home/g2581902/geant4-install/include/Geant4/G4IonisParamMat.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Isotope.hh
+ /home/g2581902/geant4-install/include/Geant4/G4IsotopeVector.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Log.hh
+ /home/g2581902/geant4-install/include/Geant4/G4LogicalVolume.hh
+ /home/g2581902/geant4-install/include/Geant4/G4LogicalVolume.icc
+ /home/g2581902/geant4-install/include/Geant4/G4LorentzVector.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Material.hh
+ /home/g2581902/geant4-install/include/Geant4/G4MaterialPropertiesIndex.hh
+ /home/g2581902/geant4-install/include/Geant4/G4MaterialPropertiesTable.hh
+ /home/g2581902/geant4-install/include/Geant4/G4MaterialPropertyVector.hh
+ /home/g2581902/geant4-install/include/Geant4/G4MaterialTable.hh
+ /home/g2581902/geant4-install/include/Geant4/G4NavigationHistory.hh
+ /home/g2581902/geant4-install/include/Geant4/G4NavigationHistory.icc
+ /home/g2581902/geant4-install/include/Geant4/G4NavigationHistoryPool.hh
+ /home/g2581902/geant4-install/include/Geant4/G4NavigationLevel.hh
+ /home/g2581902/geant4-install/include/Geant4/G4NavigationLevel.icc
+ /home/g2581902/geant4-install/include/Geant4/G4NavigationLevelRep.hh
+ /home/g2581902/geant4-install/include/Geant4/G4NavigationLevelRep.icc
+ /home/g2581902/geant4-install/include/Geant4/G4OrderedTable.hh
+ /home/g2581902/geant4-install/include/Geant4/G4PDefManager.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ParticleDefinition.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ParticleDefinition.icc
+ /home/g2581902/geant4-install/include/Geant4/G4ParticleMomentum.hh
+ /home/g2581902/geant4-install/include/Geant4/G4PhysicsFreeVector.hh
+ /home/g2581902/geant4-install/include/Geant4/G4PhysicsModelCatalog.hh
+ /home/g2581902/geant4-install/include/Geant4/G4PhysicsVector.hh
+ /home/g2581902/geant4-install/include/Geant4/G4PhysicsVector.icc
+ /home/g2581902/geant4-install/include/Geant4/G4PhysicsVectorType.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ReferenceCountedHandle.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Region.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Region.icc
+ /home/g2581902/geant4-install/include/Geant4/G4RotationMatrix.hh
+ /home/g2581902/geant4-install/include/Geant4/G4SandiaTable.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Step.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Step.icc
+ /home/g2581902/geant4-install/include/Geant4/G4StepPoint.hh
+ /home/g2581902/geant4-install/include/Geant4/G4StepPoint.icc
+ /home/g2581902/geant4-install/include/Geant4/G4StepStatus.hh
+ /home/g2581902/geant4-install/include/Geant4/G4SteppingControl.hh
+ /home/g2581902/geant4-install/include/Geant4/G4String.hh
+ /home/g2581902/geant4-install/include/Geant4/G4String.icc
+ /home/g2581902/geant4-install/include/Geant4/G4SystemOfUnits.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Threading.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ThreeVector.hh
+ /home/g2581902/geant4-install/include/Geant4/G4TouchableHandle.hh
+ /home/g2581902/geant4-install/include/Geant4/G4TouchableHistory.hh
+ /home/g2581902/geant4-install/include/Geant4/G4TouchableHistory.icc
+ /home/g2581902/geant4-install/include/Geant4/G4Track.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Track.icc
+ /home/g2581902/geant4-install/include/Geant4/G4TrackStatus.hh
+ /home/g2581902/geant4-install/include/Geant4/G4TrackVector.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Transform3D.hh
+ /home/g2581902/geant4-install/include/Geant4/G4Types.hh
+ /home/g2581902/geant4-install/include/Geant4/G4UserSteppingAction.hh
+ /home/g2581902/geant4-install/include/Geant4/G4VPhysicalVolume.hh
+ /home/g2581902/geant4-install/include/Geant4/G4VPhysicalVolume.icc
+ /home/g2581902/geant4-install/include/Geant4/G4VTouchable.hh
+ /home/g2581902/geant4-install/include/Geant4/G4VUserTrackInformation.hh
+ /home/g2581902/geant4-install/include/Geant4/G4ios.hh
+ /home/g2581902/geant4-install/include/Geant4/Randomize.hh
+ /home/g2581902/geant4-install/include/Geant4/geomdefs.hh
+ /home/g2581902/geant4-install/include/Geant4/geomwdefs.hh
+ /home/g2581902/geant4-install/include/Geant4/globals.hh
+ /home/g2581902/geant4-install/include/Geant4/pwdefs.hh
+ /home/g2581902/geant4-install/include/Geant4/templates.hh
+ /home/g2581902/geant4-install/include/Geant4/tls.hh
+ /home/g2581902/geant4-install/include/Geant4/trkdefs.hh
+ /home/g2581902/geant4/examples/basic/B8/B2a/src/SteppingAction.cc
 CMakeFiles/exampleB2a.dir/src/TrackerHit.cc.o
  ../include/TrackerHit.hh
  /home/g2581902/geant4-install/include/Geant4/CLHEP/Geometry/BasicVector3D.h
@@ -2737,6 +3132,7 @@ CMakeFiles/exampleB2a.dir/src/TrackerHit.cc.o
 CMakeFiles/exampleB2a.dir/src/TrackerSD.cc.o
  ../include/DetectorConstruction.hh
  ../include/EventAction.hh
+ ../include/IonChargeInfo.hh
  ../include/TrackerHit.hh
  ../include/TrackerSD.hh
  /home/g2581902/geant4-install/include/Geant4/CLHEP/Geometry/BasicVector3D.h
@@ -2948,6 +3344,7 @@ CMakeFiles/exampleB2a.dir/src/TrackerSD.cc.o
  /home/g2581902/geant4-install/include/Geant4/G4String.icc
  /home/g2581902/geant4-install/include/Geant4/G4SubEvent.hh
  /home/g2581902/geant4-install/include/Geant4/G4SubEventTrackStack.hh
+ /home/g2581902/geant4-install/include/Geant4/G4SystemOfUnits.hh
  /home/g2581902/geant4-install/include/Geant4/G4TH1ToolsManager.hh
  /home/g2581902/geant4-install/include/Geant4/G4TH2ToolsManager.hh
  /home/g2581902/geant4-install/include/Geant4/G4TH3ToolsManager.hh

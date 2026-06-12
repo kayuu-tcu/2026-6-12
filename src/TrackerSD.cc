@@ -39,6 +39,9 @@
 #include "EventAction.hh"
 #include "G4RunManager.hh"
 #include "DetectorConstruction.hh"
+#include "IonChargeInfo.hh"
+#include "G4SystemOfUnits.hh"
+#include <cmath>
 namespace B2
 {
 
@@ -54,6 +57,9 @@ TrackerSD::TrackerSD(const G4String& name, const G4String& hitsCollectionName, E
     fEventInitialEnergy(0.),
     fEventParticleZ(0),
     fEventParticleA(0),
+    fEventQEnter(-1),
+    fEventQExit(-1),
+    fEventNChargeChanges(0),
     fEventParticleName(""),
     fFirstStepInEvent(true)
 {
@@ -73,6 +79,9 @@ void TrackerSD::Initialize(G4HCofThisEvent* hce)
   fEventInitialEnergy = 0.;
   fEventParticleZ = 0;
   fEventParticleA = 0;
+  fEventQEnter = -1;
+  fEventQExit = -1;
+  fEventNChargeChanges = 0;
   fEventParticleName = "";
   fFirstStepInEvent = true;
    if (fEventAction && fTotalSegments < 0) {
@@ -94,14 +103,16 @@ void TrackerSD::Initialize(G4HCofThisEvent* hce)
 
 G4bool TrackerSD::ProcessHits(G4Step* step, G4TouchableHistory*)
 {
-    G4double edep = step->GetTotalEnergyDeposit();
-  if (edep == 0.) return true;
-  fEventEdep += edep;
+    
 
   G4int trackID = step->GetTrack()->GetTrackID();
   G4int stepNumber = step->GetTrack()->GetCurrentStepNumber();
   G4VPhysicalVolume* volume = step->GetPreStepPoint()->GetTouchable()->GetVolume();
 G4String volumeName = volume->GetName();
+/////////////////
+G4double edep = step->GetTotalEnergyDeposit();
+  if (edep == 0. && trackID != 1) return true;
+  fEventEdep += edep;
 
   const G4ParticleDefinition* particle = step->GetTrack()->GetParticleDefinition();
   G4String particleName = particle->GetParticleName();
@@ -111,6 +122,24 @@ G4String volumeName = volume->GetName();
   } else if (trackID == 1) {
     fEventIonEdep += edep;
   }
+  if (trackID == 1) {
+  auto* chargeInfo = dynamic_cast<IonChargeInfo*>(step->GetTrack()->GetUserInformation());
+  G4int currentQ = -1;
+  G4int nChargeChanges = 0;
+  if (chargeInfo != nullptr) {
+    currentQ = chargeInfo->GetCurrentQ();
+    nChargeChanges = chargeInfo->GetNChargeChanges();
+  } else {
+    currentQ = static_cast<G4int>(
+      std::lround(step->GetTrack()->GetDynamicParticle()->GetCharge() / eplus));
+  }
+
+  if (fEventQEnter < 0) {
+    fEventQEnter = currentQ;
+  }
+  fEventQExit = currentQ;
+  fEventNChargeChanges = nChargeChanges;
+}
 if (trackID == 1 && stepNumber == 1) {
 fEventInitialEnergy = step->GetTrack()->GetVertexKineticEnergy();
   }
@@ -228,9 +257,12 @@ void TrackerSD::EndOfEvent(G4HCofThisEvent*)
   hit->SetParticleZ(fEventParticleZ);
   hit->SetParticleA(fEventParticleA);
   hit->SetParticleName(fEventParticleName);
-hit->SetEnterBeta(fEnterBetaSeg[fSegmentID]);
-hit->SetEnterX(fEnterXSeg[fSegmentID]);
-hit->SetEnterY(fEnterYSeg[fSegmentID]);
+  hit->SetQEnter(fEventQEnter);
+hit->SetQExit(fEventQExit);
+hit->SetNChargeChanges(fEventNChargeChanges);
+// hit->SetEnterBeta(fEnterBetaSeg[fSegmentID]);
+// hit->SetEnterX(fEnterXSeg[fSegmentID]);
+// hit->SetEnterY(fEnterYSeg[fSegmentID]);
   
   fHitsCollection->insert(hit);
 

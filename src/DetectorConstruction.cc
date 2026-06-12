@@ -61,7 +61,7 @@ DetectorConstruction::DetectorConstruction()
 {
   fMessenger = new DetectorMessenger(this);
 
-  fDetectorName = "F11";
+  fDetectorName = "F3";
 
 // parameter values of the detector
 if(fDetectorName == "F3"){
@@ -103,7 +103,7 @@ fElectrodeZ = 450 * mm;
   fICMaterial = nullptr;
   fCylinderMaterial = nullptr;
   fStepLimit = nullptr;
-  fCheckOverlaps = false;
+  fCheckOverlaps = true;
 // segmentation parameters
 
   

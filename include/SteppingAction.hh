@@ -5,10 +5,11 @@
 
 #include "G4UserSteppingAction.hh"
 #include "globals.hh"
+#include "G4ThreeVector.hh"
 
 class G4Step;
 class G4Material;
-class G4ThreeVector;
+
 
 namespace B2
 {

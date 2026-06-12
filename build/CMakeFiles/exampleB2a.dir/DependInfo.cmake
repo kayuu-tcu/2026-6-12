@@ -6,6 +6,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 set(CMAKE_DEPENDS_CHECK_CXX
   "/home/g2581902/geant4/examples/basic/B8/B2a/exampleB2a.cc" "/home/g2581902/geant4/examples/basic/B8/B2a/build/CMakeFiles/exampleB2a.dir/exampleB2a.cc.o"
   "/home/g2581902/geant4/examples/basic/B8/B2a/src/ActionInitialization.cc" "/home/g2581902/geant4/examples/basic/B8/B2a/build/CMakeFiles/exampleB2a.dir/src/ActionInitialization.cc.o"
+  "/home/g2581902/geant4/examples/basic/B8/B2a/src/ChargeStateTable.cc" "/home/g2581902/geant4/examples/basic/B8/B2a/build/CMakeFiles/exampleB2a.dir/src/ChargeStateTable.cc.o"
   "/home/g2581902/geant4/examples/basic/B8/B2a/src/DetectorConstruction.cc" "/home/g2581902/geant4/examples/basic/B8/B2a/build/CMakeFiles/exampleB2a.dir/src/DetectorConstruction.cc.o"
   "/home/g2581902/geant4/examples/basic/B8/B2a/src/DetectorMessenger.cc" "/home/g2581902/geant4/examples/basic/B8/B2a/build/CMakeFiles/exampleB2a.dir/src/DetectorMessenger.cc.o"
   "/home/g2581902/geant4/examples/basic/B8/B2a/src/EventAction.cc" "/home/g2581902/geant4/examples/basic/B8/B2a/build/CMakeFiles/exampleB2a.dir/src/EventAction.cc.o"
@@ -14,9 +15,11 @@ set(CMAKE_DEPENDS_CHECK_CXX
   "/home/g2581902/geant4/examples/basic/B8/B2a/src/G4MyIonFluctuations.cc" "/home/g2581902/geant4/examples/basic/B8/B2a/build/CMakeFiles/exampleB2a.dir/src/G4MyIonFluctuations.cc.o"
   "/home/g2581902/geant4/examples/basic/B8/B2a/src/G4MyUniversalFluctuation.cc" "/home/g2581902/geant4/examples/basic/B8/B2a/build/CMakeFiles/exampleB2a.dir/src/G4MyUniversalFluctuation.cc.o"
   "/home/g2581902/geant4/examples/basic/B8/B2a/src/G4MyionIonisation.cc" "/home/g2581902/geant4/examples/basic/B8/B2a/build/CMakeFiles/exampleB2a.dir/src/G4MyionIonisation.cc.o"
+  "/home/g2581902/geant4/examples/basic/B8/B2a/src/IonChargeInfo.cc" "/home/g2581902/geant4/examples/basic/B8/B2a/build/CMakeFiles/exampleB2a.dir/src/IonChargeInfo.cc.o"
   "/home/g2581902/geant4/examples/basic/B8/B2a/src/MyQBBC.cc" "/home/g2581902/geant4/examples/basic/B8/B2a/build/CMakeFiles/exampleB2a.dir/src/MyQBBC.cc.o"
   "/home/g2581902/geant4/examples/basic/B8/B2a/src/PrimaryGeneratorAction.cc" "/home/g2581902/geant4/examples/basic/B8/B2a/build/CMakeFiles/exampleB2a.dir/src/PrimaryGeneratorAction.cc.o"
   "/home/g2581902/geant4/examples/basic/B8/B2a/src/RunAction.cc" "/home/g2581902/geant4/examples/basic/B8/B2a/build/CMakeFiles/exampleB2a.dir/src/RunAction.cc.o"
+  "/home/g2581902/geant4/examples/basic/B8/B2a/src/SteppingAction.cc" "/home/g2581902/geant4/examples/basic/B8/B2a/build/CMakeFiles/exampleB2a.dir/src/SteppingAction.cc.o"
   "/home/g2581902/geant4/examples/basic/B8/B2a/src/TrackerHit.cc" "/home/g2581902/geant4/examples/basic/B8/B2a/build/CMakeFiles/exampleB2a.dir/src/TrackerHit.cc.o"
   "/home/g2581902/geant4/examples/basic/B8/B2a/src/TrackerSD.cc" "/home/g2581902/geant4/examples/basic/B8/B2a/build/CMakeFiles/exampleB2a.dir/src/TrackerSD.cc.o"
   )

@@ -59,6 +59,8 @@ public:
   G4double GetIonEdep(G4int i) const { return fIonEdepSeg[i]; }
   G4double GetElectronEdep(G4int i) const { return fElectronEdepSeg[i]; }
   G4double GetEnterBeta(G4int i) const { return fEnterBeta[i]; }
+    G4int GetQEnter(G4int i) const { return fQEnterSeg[i]; }
+  G4int GetQExit(G4int i) const { return fQExitSeg[i]; }
 
   G4int GetTotalSegments() const { return fTotalSegments; }
 
@@ -82,6 +84,9 @@ G4bool particleInfoSet = false;
   std::vector<G4double> fEnterYSeg;
   std::vector<G4double> fIonEdepSeg;
   std::vector<G4double> fElectronEdepSeg;
+  std::vector<G4int> fQEnterSeg;
+  std::vector<G4int> fQExitSeg;
+  G4int fNChargeChanges = 0;
 };
 
 }  // namespace B2

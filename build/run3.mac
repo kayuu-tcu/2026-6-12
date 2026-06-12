@@ -1,14 +1,13 @@
+
 /control/verbose 2
 /control/saveHistory
 /run/verbose 2
 /process/verbose 0
 
-
 #/tracking/verbose 2
 #/event/verbose 1
-
 /run/initialize
 #/process/em/lowestElectronEnergy 100 eV
 /run/setCut 0.01 mm
 
-/run/beamOn 50000
+/run/beamOn 400000

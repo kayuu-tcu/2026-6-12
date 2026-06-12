@@ -75,6 +75,9 @@ public:
     void SetEnterBeta(G4double beta) { fEnterBeta = beta; }
     void SetEnterX(G4double x) { fEnterX = x; }
     void SetEnterY(G4double y) { fEnterY = y; }
+    void SetQEnter(G4int q) { fQEnter = q; }
+    void SetQExit(G4int q) { fQExit = q; }
+    void SetNChargeChanges(G4int n) { fNChargeChanges = n; }
 
     // Get methods
     G4int GetTrackID() const { return fTrackID; }
@@ -95,6 +98,9 @@ public:
     G4double GetEnterBeta() const { return fEnterBeta; }
     G4double GetEnterX() const { return fEnterX; }
     G4double GetEnterY() const { return fEnterY; }
+        G4int GetQEnter() const { return fQEnter; }
+    G4int GetQExit() const { return fQExit; }
+    G4int GetNChargeChanges() const { return fNChargeChanges; }
 
 private:
     G4int fTrackID = -1;
@@ -115,6 +121,9 @@ private:
     G4double fEnterBeta = 0.;
     G4double fEnterX = 0.;
     G4double fEnterY = 0.;
+    G4int fQEnter = -1;
+    G4int fQExit = -1;
+    G4int fNChargeChanges = 0;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
